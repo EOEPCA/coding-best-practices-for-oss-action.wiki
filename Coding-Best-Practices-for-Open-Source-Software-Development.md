@@ -1,5 +1,3 @@
-# Coding Best Practices for Open Source Software Development
-
 In the following pages, you will find more detailed information about the tool:
 
 * External dependencies
