@@ -5,4 +5,4 @@ In the following pages, you will find more detailed information about the tool:
   * As a GitHub Action
   * As a Docker image in your local system
   * As an analysis tool in the EOEPCA Applications Quality BB
-* [Implemented rules](rules)
+* [Coding rules](Coding-Rules)
