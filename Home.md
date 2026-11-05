@@ -14,5 +14,5 @@ In the following pages, you will find more detailed information about the tool:
   * As an *analysis tool* in the EOEPCA Applications Quality BB
 * [Coding rules](Coding-Rules)
 * How to contribute
-  * [Adding capabilities](Dev-Capabilities)
-  * [Enhance or implement new rules](Dev-Rules)
+  * [Adding capabilities](Development-of-New-Capabilities)
+  * [Enhance or implement new rules](Development-of-Rules)
