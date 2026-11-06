@@ -12,7 +12,7 @@ The columns provide the following information:
 
 Each rule is further described in the next section.
 
-To contribute to the enhancement or implementation of the validation rules, please check the [Rules Implementation](How-to-Implement-a-New-Rule) page.
+To contribute to the enhancement or implementation of the validation rules, please check the [Validation Rule Implementation](How-to-Implement-a-Validation-Rule) page.
 
 
 |   ID   | Category / Rule                                                                                             | Source  |  Dependencies   |  Added  |
