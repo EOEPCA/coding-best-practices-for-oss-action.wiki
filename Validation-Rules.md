@@ -3,14 +3,17 @@
 This table provides an overview of the rules implemented in the validation tool. The rules are sorted per category (Documentation, Language, Resilience, Security, etc.) and sequence number.
 
 The columns provide the following information:
-- "ID" is the rule unique identifier. Note that these are tool specific values not linked with other rules existing elsewhere.
-- "Source" indicates where the rule has been initially mentioned (e.g. "PPT 2/9" refers to the second slide of an internal Powerpoint document).
-- "Dependencies" indicates if the rule makes use of a third-party library, tool or service.
-  - "Internal" dependencies are packaged in the tool and do not need to be taken care of.
-  - "External" dependencies **must be provided separately and configured in the tool** for enabling the corresponding rules (e.g. "LLM" rules require the availability of an LLM accessible through OpenAI compatible API).
-- The "Added" column indicates during which period the rule has been added to the tool.
+- "**ID**" is the rule unique identifier. Note that these are tool specific values not linked with other rules existing elsewhere.
+- "**Source**" indicates where the rule has been initially mentioned (e.g. "PPT 2/9" refers to the second slide of an internal Powerpoint document).
+- "**Dependencies**" indicates if the rule makes use of a third-party library, tool or service.
+  - "**Internal**" dependencies are packaged in the tool and do not need to be taken care of.
+  - "**External**" dependencies **must be provided separately and configured in the tool** for enabling the corresponding rules (e.g. "LLM" rules require the availability of an LLM accessible through OpenAI compatible API).
+- The "**Added**" column indicates during which period the rule has been added to the tool.
 
 Each rule is further described in the next section.
+
+To contribute to the enhancement or implementation of the validation rules, please check the [Rules Implementation](How-to-Implement-a-New-Rule) page.
+
 
 |   ID   | Category / Rule                                                                                             | Source  |  Dependencies   |  Added  |
 | :----: | ----------------------------------------------------------------------------------------------------------- | :-----: | :-------------: | :-----: |
