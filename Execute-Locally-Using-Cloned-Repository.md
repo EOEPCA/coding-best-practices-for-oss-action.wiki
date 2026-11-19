@@ -61,7 +61,8 @@ python3 -m coding_best_practices_for_oss --help
 usage: coding-best-practices-for-oss [-h] [--path-to-check PATH_TO_CHECK] [--output-file OUTPUT_FILE]
                                      [--output-format {text,generic,sarif}]
                                      [--default-anchor-file DEFAULT_ANCHOR_FILE]
-                                     [--config-file CONFIG_FILE] [--fail-on-issues] [--verbose] [--version]
+                                     [--config-file CONFIG_FILE] [--rules RULES]
+                                     [--fail-on-issues] [--verbose] [--version]
 
 Check whether a project complies with coding best practices.
 
@@ -77,6 +78,7 @@ options:
                         file the issues that are not tied to a source file point at (default: coding-best-practices-issues.md)
   --config-file CONFIG_FILE
                         YAML file for enabling/disabling and configuring rules, categories and dependencies
+  --rules RULES         comma-separated list of the IDs of the rules to execute (e.g. LNG002,DOC001), default: all the enabled rules
   --fail-on-issues      exit with a non-zero status when issues are found
   --verbose             enable debug logging
   --version             show program's version number and exit
