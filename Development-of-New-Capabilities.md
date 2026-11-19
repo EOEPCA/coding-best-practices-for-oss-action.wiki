@@ -3,7 +3,13 @@ The structure of the sources is as follows:
 
 ```
 /
+├── action.yml                    # GitHub action properties
+├── Dockerfile                    # for building a Docker image
+├── entrypoint.sh                 # entry point of the Docker image
+├── makeenv.sh                    # interactive script for generating a setup.env file
 ├── pyproject.toml
+├── requirements.txt              # requirements file (actually declared in pyproject.toml)
+├── LICENSE
 ├── README.md
 ├── src/
 │   └── coding_best_practices_for_oss/
