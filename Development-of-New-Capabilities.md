@@ -1,5 +1,5 @@
 
-The structure of the sources is as follows:
+The structure of the repository is as follows:
 
 ```
 /
