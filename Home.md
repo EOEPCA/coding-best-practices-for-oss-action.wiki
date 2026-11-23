@@ -4,7 +4,7 @@ In the following pages, you will find more detailed information about the tool:
 
 * [Configuration](Configuration)
 * External dependencies
-  * Large Language Model (LLM)
+  * [Large Language Model (LLM)](Using-an-LLM)
 * Execution
   * As a [GitHub Action](Execute-As-GitHub-Action)
   * Locally, using a [Docker image](Execute-Locally-Using-Docker-Image)
