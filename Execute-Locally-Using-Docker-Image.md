@@ -4,57 +4,11 @@ Refer to [Docker Hub](https://hub.docker.com/r/eoepca/coding-best-practices-for-
 
 The tool uses environment variables for its high-level configuration, and a configuration file for a refined control of the rules to be applied.
 
-Environment variables:
+The environment variables (*Run parameters*) are described in the [Configuration page](Configuration).
 
-|        Name         |                             Description                             |              Default              |
-| ------------------- | ------------------------------------------------------------------- | --------------------------------- |
-| PATH_TO_CHECK       | Relative to /github/workspace                                       | .                                 |
-| OUTPUT_FILE         | Report file name                                                    | coding-best-practices-report.json |
-| OUTPUT_FORMAT       | Report format: 'text' (human readable), 'generic' (SonarQube compatible) or 'sarif'     | text          |
-| DEFAULT_ANCHOR_FILE | Default anchor file, used for issues not related to a specific file | coding-best-practices-issues.md   |
-| CONFIG_FILE         | Rules configuration file                                            | examples/sample-config.yaml       |
-| RULES               | Comma-separated IDs of the rules to execute (e.g. LNG002,DOC001)    | (all the enabled rules)           |
-| VERBOSE             | Enable debug logging: 'true', 'false'                               | false                             |
-| AI_MODEL_ENABLED    | Whether an external AI model ([OpenAI API](https://developers.openai.com/api/reference/overview/) compatible) must be used   | true                              |
-| AI_MODEL_PROVIDER   | AI model provider name (free string)                                | Ollama                            |
-| AI_MODEL_BASE_URL   | AI model service endpoint                                           | http://hostname:11434/v1          |
-| AI_MODEL_API_KEY    | AI model API key (any string for Ollama)                            | ollama                            |
-| AI_MODEL_NAME       | AI model name                                                       | llama3                            |
+Setting `AI_MODEL_*` variables is necessary for applying validation rules that rely on an external LLM service.
 
-
-The `AI_MODEL_*` variables are only necessary if AI model integration is enabled (`AI_MODEL_ENABLED=true`).
-
-If AI model integration is disabled, the rules that rely on the availability of an LLM are automatically disabled.
-
-Example configuration for major AI model providers:
-
-|               Anthropic / Claude               |
-| ---------------------------------------------- |
-| AI_MODEL_PROVIDER=Anthropic                    |
-| AI_MODEL_BASE_URL=https://api.anthropic.com/v1 |
-| AI_MODEL_API_KEY=\<key\>                       |
-| AI_MODEL_NAME=claude-sonnet-4.6                |
-
-|              OpenAPI / ChatGPT              |
-| ------------------------------------------- |
-| AI_MODEL_PROVIDER=OpenAPI                   |
-| AI_MODEL_BASE_URL=https://api.openai.com/v1 |
-| AI_MODEL_API_KEY=\<key\>                    |
-| AI_MODEL_NAME=gpt-4o                        |
-
-|                              Google / Gemini                              |
-| ------------------------------------------------------------------------- |
-| AI_MODEL_PROVIDER=Google                                                  |
-| AI_MODEL_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai |
-| AI_MODEL_API_KEY=\<key\>                                                  |
-| AI_MODEL_NAME=models/gemini-2.5-flash                                     |
-
-|               Microsoft / Copilot / Azure               |
-| ------------------------------------------------------- |
-| AI_MODEL_PROVIDER=Microsoft                             |
-| AI_MODEL_BASE_URL=https://models.inference.ai.azure.com |
-| AI_MODEL_API_KEY=\<key\>                                |
-| AI_MODEL_NAME=                                          |
+Configuration examples are provided in the [Large Language Model (LLM) page](Using-an-LLM).
 
 
 ### Setup: Create an environment file
