@@ -60,9 +60,45 @@ Name the class `<Something>Rule` (e.g. `MissingReadmeRule`).
 | `dependencies` | List(str) | `[]` (default) | Tools or external services the rule depends on. For example: `["ai"]`. Dependencies may be enabled/disabled in the [configuration](Configuration). |
 
 
-# Specific rule settings
+# Specific rules settings
 
-[TBW: How to use specific settings provided in the [configuration](Configuration)]
+Rules may support specific settings, to be provided in the [configuration](Configuration) file.
+
+Examples that can be found in [`sample-config.yaml`](/EOEPCA/coding-best-practices-for-oss-action/blob/main/examples/sample-config.yaml):
+
+```yaml
+rules:
+  # ...
+  LNG002:
+    # Too many languages
+    enabled: true
+    severity: MINOR
+    # Safety cap on number of files sent to the LLM (default: 20)
+    max_files: 20
+    # Number of lines to extract per file (default: 5)
+    lines: 5
+    # A null value means the corresponding severity is not used
+    warning_threshold: 10
+    error_threshold: 20
+    critical_threshold: null
+```
+
+Besides `enabled` and `severity` values, the other settings are rule-specific.
+
+These settings are available in the `context` object provided to the rule `check()` method. They may be obtained as follows:
+
+```python
+class TooManyLanguagesRule(Rule):
+    # [...]
+
+    def check(self, context):
+        logger.debug("%s context: %s", self, context.rule_settings)
+        # A None value means the corresponding severity is not used
+        warning_threshold = context.rule_setting("warning_threshold", 10)
+        error_threshold = context.rule_setting("error_threshold", None)
+        critical_threshold = context.rule_setting("critical_threshold", None)
+        # [...]
+```
 
 
 # Implementing check()
@@ -70,16 +106,18 @@ Name the class `<Something>Rule` (e.g. `MissingReadmeRule`).
 `check(self, context)` must return an empty list: `[]` when the target complies, or one issue per violation built with `context.issue(...)`. It must not raise any exception for a normal non-compliant project, and it should not print or write reports itself.
 
 ```python
-def check(self, context):
-    logger.debug("%s context: %s", self, context.rule_settings)
-    readme = context.find_file(*self.readme_names)
-    if readme:
-        logger.info("✅ %s found in folder %s", readme.name, context.display_path)
-        return []
+class ImplementedRule(Rule):
 
-    logger.info("❌ README (md, rst, txt) file missing in folder %s", context.display_path)
-    # No file to point at: the issue lands on the anchor file.
-    return [context.issue(f"README (md, rst, txt) file missing in the '{context.display_path}' folder.")]
+    def check(self, context):
+        logger.debug("%s context: %s", self, context.rule_settings)
+        readme = context.find_file(*self.readme_names)
+        if readme:
+            logger.info("✅ %s found in folder %s", readme.name, context.display_path)
+            return []
+
+        logger.info("❌ README (md, rst, txt) file missing in folder %s", context.display_path)
+        # No file to point at: the issue lands on the anchor file.
+        return [context.issue(f"README (md, rst, txt) file missing in the '{context.display_path}' folder.")]
 ```
 
 The structure to follow is: log the inputs, inspect, return early on success, otherwise log and return issues.
