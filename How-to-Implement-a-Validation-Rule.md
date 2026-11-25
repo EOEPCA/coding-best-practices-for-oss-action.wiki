@@ -131,12 +131,11 @@ The [`context`](/EOEPCA/coding-best-practices-for-oss-action/blob/main/src/codin
 
 | Member | What it gives you |
 | --- | --- |
+| `context.rule_setting`  | Property for obtaining a specific rule setting. See [Specific rules settings](#specific-rules-settings). |
 | `context.rule_settings` | This rule's configuration (e.g. user overrides). Read options from here instead of hard-coding them. |
 | `context.find_file(*names)` | The first existing file among `names` in the target folder, or a falsy value if none exists. The returned object has a `.name`. Pass candidates in order of preference. |
 | `context.display_path` | The target's path formatted for messages and logs. |
 | `context.issue(message)` | Builds an issue for this rule. Without a file argument it is attached to the target's anchor file. |
-
-[TBW: Extend the list of utility functions available in the context]
 
 
 ## Writing issue messages
