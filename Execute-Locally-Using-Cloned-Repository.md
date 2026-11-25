@@ -108,5 +108,5 @@ export AI_MODEL_BASE_URL=https://api.anthropic.com/v1
 export AI_MODEL_API_KEY=...
 export AI_MODEL_NAME=claude-sonnet-4.6
 
-python3 -m coding_best_practices_for_oss --path /path/to/project --config examples/sample-config.yaml
+python3 -m coding_best_practices_for_oss --path-to-check . --config examples/sample-config.yaml --output-format text
 ```
