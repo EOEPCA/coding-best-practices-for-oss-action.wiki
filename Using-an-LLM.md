@@ -8,11 +8,11 @@ The configuration is provided using environment variables:
 
 |        Name         |                             Description                             |              Default              |
 | ------------------- | ------------------------------------------------------------------- | --------------------------------- |
-| AI_MODEL_ENABLED    | Whether an external AI model (*OpenAI API compatible*) must be used   | true                              |
-| AI_MODEL_PROVIDER   | AI model provider name (free string)                                | Ollama                            |
-| AI_MODEL_BASE_URL   | AI model service endpoint                                           | http://hostname:11434/v1          |
-| AI_MODEL_API_KEY    | AI model API key (any string for Ollama)                            | ollama                            |
-| AI_MODEL_NAME       | AI model name                                                       | llama3                            |
+| AI_MODEL_ENABLED    | Whether an external AI model (*OpenAI API compatible*) must be used | false                             |
+| AI_MODEL_PROVIDER   | AI model provider name (free string)                                | -                                 |
+| AI_MODEL_BASE_URL   | AI model service endpoint                                           | -                                 |
+| AI_MODEL_API_KEY    | AI model API key (any string for Ollama)                            | -                                 |
+| AI_MODEL_NAME       | AI model name                                                       | -                                 |
 
 The `AI_MODEL_*` variables are only necessary if AI model integration is enabled (`AI_MODEL_ENABLED=true`).
 
@@ -25,7 +25,7 @@ Example configuration for major AI model providers (replace the `<key>` with you
 | AI_MODEL_PROVIDER=Anthropic                    |
 | AI_MODEL_BASE_URL=https://api.anthropic.com/v1 |
 | AI_MODEL_API_KEY=\<key\>                       |
-| AI_MODEL_NAME=claude-sonnet-4.6                |
+| AI_MODEL_NAME=claude-sonnet-4-6                |
 
 |              OpenAPI / ChatGPT              |
 | ------------------------------------------- |
@@ -48,4 +48,9 @@ Example configuration for major AI model providers (replace the `<key>` with you
 | AI_MODEL_API_KEY=\<key\>                                |
 | AI_MODEL_NAME=                                          |
 
-
+|                            Cloudferro                           |
+| --------------------------------------------------------------- |
+| AI_MODEL_PROVIDER=Cloudferro                                    |
+| AI_MODEL_BASE_URL=https://api-sherlock.cloudferro.com/openai/v1 |
+| AI_MODEL_API_KEY=\<key\>                                |
+| AI_MODEL_NAME=openai/gpt-oss-120b                               |
