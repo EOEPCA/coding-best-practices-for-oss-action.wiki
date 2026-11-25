@@ -15,25 +15,29 @@ Each rule is further described in the next section.
 To contribute to the enhancement or implementation of the validation rules, please check the [Validation Rule Implementation](How-to-Implement-a-Validation-Rule) page.
 
 
-|   ID   | Category / Rule                                                                                             | Source  |  Dependencies   |  Added  |
-| :----: | ----------------------------------------------------------------------------------------------------------- | :-----: | :-------------: | :-----: |
-|        | **DOCUMENTATION RULES**                                                                                     |         |                 |         |
-| DOC001 | Directories should have README.md                                                                           | PPT 1/9 |        /        | 2026.Q3 |
-| DOC002 | Document software dependencies and needs, installation/deployment, how to run, input data, expected outputs | PPT 1/9 | LLM (external)  |   WIP   |
-| DOC003 | Shell scripts should include a comment at the top                                                           | PPT 1/9 |        /        | 2026.Q4 |
-| DOC004 | Software should have embedded help                                                                          | PPT 1/9 | ast (internal)  | 2026.Q3 |
+|   ID   | Category / Rule                                                                                             | Dependencies   |  Added  |
+| :----: | ----------------------------------------------------------------------------------------------------------- | :-------------: | :-----: |
+|        | **DOCUMENTATION RULES**                                                                                     |                 |         |
+| DOC001 | Directories should have README.md                                                                           |        /        | 2026.Q3 |
+| DOC002 | Document software dependencies and needs, installation/deployment, how to run, input data, expected outputs | LLM (external)  |   WIP   |
+| DOC003 | Shell scripts should include a comment at the top                                                           |        /        | 2026.Q4 |
+| DOC004 | Software should have embedded help                                                                          | ast (internal)  | 2026.Q3 |
+| DOC005 | Python classes and functions must have a docstring                                                          | ruff (internal)  | 2026.Q4 |
+| DOC006 | Python docstrings must be correct and meaningful                                                            | LLM (external)  | 2026.Q4 |
 |        | **LANGUAGE RULES**                                                                                          |         |                 |         |
-| LNG001 | Don’t use “exotic” languages                                                                                | PPT 2/9 | LLM (external)  | 2026.Q3 |
-| LNG002 | Don’t use too many different languages                                                                      | PPT 2/9 | LLM (external)  | 2026.Q3 |
+| LNG001 | Don’t use “exotic” languages                                                                                | LLM (external)  | 2026.Q3 |
+| LNG002 | Don’t use too many different languages                                                                      | LLM (external)  | 2026.Q3 |
 |        | **RESILIENCE RULES**                                                                                        |         |                 |         |
-| RES001 | Use logging instead of print                                                                                | PPT 3/9 | ruff (internal) | 2026.Q3 |
-| RES002 | Log the errors                                                                                              | PPT 3/9 | ast (internal)  | 2026.Q3 |
-| RES003 | Handle exceptions gracefully                                                                                | PPT 3/9 | ruff (internal) | 2026.Q3 |
+| RES001 | Use logging instead of print                                                                                | ruff (internal) | 2026.Q3 |
+| RES002 | Log the errors                                                                                              | ast (internal)  | 2026.Q3 |
+| RES003 | Handle exceptions gracefully                                                                                | ruff (internal) | 2026.Q3 |
 
 
 # Details
 
 ## DOC001 - Directories should have README.md
+
+(source: PPT 1/9)
 
 A `README` file should be included for project documentation and overview.
 
@@ -41,6 +45,8 @@ A file with one of these extensions is searched for in the project root folder: 
 
 
 ## DOC002 - Document, even briefly, software dependencies and needs, installation/deployment, how to run, input data, expected outputs
+
+(source: PPT 1/9)
 
 Software documentation should contain, even briefly, the following information:
 
@@ -53,6 +59,8 @@ Software documentation should contain, even briefly, the following information:
 
 ## DOC003 - Shell scripts should include a comment at the top (after an optional shebang)
 
+(source: PPT 1/9)
+
 Any shell script should include a comment at the top.
 
 The rule checks whether the shell scripts present in the analysed folders start with an optional shebang line and blank lines, followed by at least one mandatory comment line. The rest of the script (after the comment lines at the top) is not checked.
@@ -63,6 +71,8 @@ This is applied to:
 
 
 ## DOC004 - Software should have embedded help
+
+(source: PPT 1/9)
 
 This rule analyses Python scripts.
 
@@ -75,7 +85,42 @@ If so, whether it supports a `--help` flag, detected via:
 * a manual/fallback case: the literal string "`--help`" appears anywhere in the source (e.g. hand-rolled `sys.argv` parsing)
 
 
+## DOC005 - Python classes and functions must have a docstring
+
+(source: )
+
+Public Python classes, methods and functions must be documented with a docstring, i.e. a triple-quoted string immediately following their declaration. Empty docstrings do not count.
+
+This rule execuctes `ruff` limitting to the following rules:
+
+- D101: Missing docstring in public class
+- D102: Missing docstring in public method
+- D103: Missing docstring in public function
+- D106: Missing docstring in public nested class
+- D419: Docstring is empty
+
+Not applied by default but could be added if necessary:
+
+- D100: Missing docstring in public module
+- D104: Missing docstring in public package (`__init__.py`)
+- D105: Missing docstring in magic method (`__repr__`, `__eq__`, ...)
+- D107: Missing docstring in `__init__` (commonly documented in the class docstring)
+
+Note: Ruff never reports private (`_name`) nor nested functions.
+
+
+## DOC006 - Python docstrings must be correct and meaningful
+
+(source: )
+
+The docstrings of Python classes, methods and functions must provide meaningful information (not a placeholder nor a paraphrase of the name) and must not contradict the code (parameters, return value, raised exceptions, behaviour).
+
+This rule collects all the classes, methods and functions that have a docstring, with the signature and part of the code, and submits the result to an external LLM. The promps asks the LLM to check if the content of the doctrings matches the signatures and the code.
+
+
 ## LNG001 - Don’t use “exotic” languages (in case of doubt, use Python)
+
+(source: PPT 2/9)
 
 To increase maintainability, it is advised to avoid using data formats and programming languages lacking adoption, documentation, or regular fixes and release cycles.
 
@@ -102,6 +147,8 @@ This rule supports specific settings:
 
 ## LNG002 - Don’t use too many different languages
 
+(source: PPT 2/9)
+
 To increase maintainability, it is advised to avoid using too many different programming languages and data formats in the same project.
 
 This rule supports specific settings:
@@ -125,15 +172,19 @@ This rule supports specific settings:
 
 ## RES001 - Use logging instead of print
 
+(source: PPT 3/9)
+
 Calls to `print()` and `pprint()` but be banned. The Python `logging` library must be used instead.
 
 This rule applies the following `ruff` rules internally:
 
-* `T201` for print()
-* `T203` for pprint()
+* T201 for print()
+* T203 for pprint()
 
 
 ## RES002 - Log the errors
+
+(source: PPT 3/9)
 
 The Python `logging` library should be used to report about progress and errors.
 
@@ -142,12 +193,14 @@ This rule uses the `ast` standard library to perform static check on the code.
 
 ## RES003 - Handle exceptions gracefully
 
+(source: PPT 3/9)
+
 All exceptions must be handled gracefully.
 
 This rule applies the following `ruff` rules internally:
 
-* No blind exceptions: BLE001 (flake8-blind-except)
-* Silent error suppression: S110 (try-except-pass)
-* Ignoring errors in loops: S112 (try-except-continue)
-* Unqualified except blocks: E722 (bare-except)
-* Broken finally blocks: B012 (jump-statement-in-finally, from flake8-bugbear)
+* BLE001: No blind exceptions (flake8-blind-except)
+* S110: Silent error suppression (try-except-pass)
+* S112: Ignoring errors in loops (try-except-continue)
+* E722: Unqualified except blocks (bare-except)
+* B012: Broken finally blocks (jump-statement-in-finally, from flake8-bugbear)
