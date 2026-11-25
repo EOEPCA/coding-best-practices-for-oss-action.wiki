@@ -145,7 +145,31 @@ The [`context`](/EOEPCA/coding-best-practices-for-oss-action/blob/main/src/codin
 - Return one issue per distinct violation, not one issue listing many, so each can be tracked and fixed separately.
 - When the problem is in a specific file, attach the issue to that file rather than the anchor; check `context.issue`'s signature in the framework for the file and line arguments.
 
-[TBW: Describe the "Location" information here]
+
+## Including an issue location
+
+Next to the textual message, an issue may also contain the name (and path) of the file and, if applicable, a position in that file.
+
+The `context.issue()` function supports different parameters to provide an issue location:
+
+```python
+# Single point in a file:
+context.issue(message: str, file_path: str|Path|None, line: int|None, column: int|None)
+
+# A range in a file:
+context.issue(message: str, file_path: str|Path|None, line: int|None, end_line: int|None, column: int|None, end_column: int|None)
+
+# Using a `Location` instance:
+context.issue(message: str, file_path: str|Path|None, location: Location|None)
+
+# Using an `AST` node instance:
+context.issue(message: str, file_path: str|Path|None, node: asb.AST)
+```
+
+The `Location` class accepts a subset of the issue parameters:
+- message, file_path, node, line, end_line, column, end_column
+
+The `node` parameter of type `ast.AST` may be used in case the file has been parsed using the `ast` library and the issue location may be obtained from an AST node.
 
 
 # Logging conventions
