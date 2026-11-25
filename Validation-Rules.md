@@ -4,7 +4,7 @@ This table provides an overview of the rules implemented in the validation tool.
 
 The columns provide the following information:
 - "**ID**" is the rule unique identifier. Note that these are tool specific values not linked with other rules existing elsewhere.
-- "**Source**" indicates where the rule has been initially mentioned (e.g. "PPT 2/9" refers to the second slide of an internal Powerpoint document).
+- "**Category / Name**" provides the rule names grouped per category (documentation, language, resilience, etc.)
 - "**Dependencies**" indicates if the rule makes use of a third-party library, tool or service.
   - "**Internal**" dependencies are packaged in the tool and do not need to be taken care of.
   - "**External**" dependencies **must be provided separately and configured in the tool** for enabling the corresponding rules (e.g. "LLM" rules require the availability of an LLM accessible through OpenAI compatible API).
@@ -12,10 +12,12 @@ The columns provide the following information:
 
 Each rule is further described in the next section.
 
+When specified, a "source" value indicates where the rule has been initially mentioned (e.g. "PPT 2/9" refers to the second slide of an internal Powerpoint document).
+
 To contribute to the enhancement or implementation of the validation rules, please check the [Validation Rule Implementation](How-to-Implement-a-Validation-Rule) page.
 
 
-|   ID   | Category / Rule                                                                                             | Dependencies   |  Added  |
+|   ID   | Category / Name                                                                                             | Dependencies   |  Added  |
 | :----: | ----------------------------------------------------------------------------------------------------------- | :-------------: | :-----: |
 |        | **DOCUMENTATION RULES**                                                                                     |                 |         |
 | DOC001 | Directories should have README.md                                                                           |        /        | 2026.Q3 |
@@ -133,7 +135,8 @@ Note: As different models may have a different "opinion" concerning the populari
 This rule supports specific settings:
 
 ```yaml
-# In the "rules" section of the configuration file
+rules:
+  # ...
   LNG001:
     # Exotic languages
     # enabled: true
@@ -154,7 +157,8 @@ To increase maintainability, it is advised to avoid using too many different pro
 This rule supports specific settings:
 
 ```yaml
-# In the "rules" section of the configuration file
+rules:
+  # ...
   LNG002:
     # Too many languages
     # enabled: true
