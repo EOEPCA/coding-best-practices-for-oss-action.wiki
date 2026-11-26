@@ -234,7 +234,7 @@ This rule applies the following `ruff` rules internally:
 * B012: Broken finally blocks (jump-statement-in-finally, from flake8-bugbear)
 
 
-## MNT001 - Stale TODO/FIXME comments
+## MNT001 - Stale TODO comments
 
 (source: PPT 3/9)
 
@@ -244,7 +244,12 @@ The age of a comment is the date of the commit that last changed its line.
 
 The rule depends on the availability of the `git` command. It may be disabled in the configuration (`dependencies.git.enabled: false`) and it is disabled automatically if the `git` command cannot be found.
 
-It the path to check is not part of a git repository, an issue with severity `INFO` is generated and no checks are applied.
+It the path to check is not part of a git repository, an issue with severity `INFO` is generated and no checks are applied:
+
+```
+  - /tmp/coding-best-practices-issues.md
+    The age of the TODO comments cannot be checked: the project is not in a git repository.
+```
 
 Internally, the rule uses plain code to search for comments containing `TODO`, `FIXME`, `XXX` or `HACK`. For each of them, it executes `git blame` to determine when the corresponding line has been committed for the first time. If the age is above a threshold, an issue is generated.
 
