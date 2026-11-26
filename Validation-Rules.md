@@ -33,8 +33,8 @@ To contribute to the enhancement or implementation of the validation rules, plea
 | RES001 | Use logging instead of print                                                                                | ruff (internal) | 2026.Q3 |
 | RES002 | Log the errors                                                                                              | ast (internal)  | 2026.Q3 |
 | RES003 | Handle exceptions gracefully                                                                                | ruff (internal) | 2026.Q3 |
-|        | **MAINTAINABILiTY**                                                                                        |         |                 |         |
-| MNT001 | Stale TODO/FIXME comments                                                                                   | get (internal)  | 2026.Q4 |
+|        | **MAINTAINABILiTY**                                                                                         |         |                 |         |
+| MNT001 | Stale TODO comments                                                                                         | get (internal)  | 2026.Q4 |
 
 
 # Details
@@ -248,6 +248,13 @@ It the path to check is not part of a git repository, an issue with severity `IN
 
 Internally, the rule uses plain code to search for comments containing `TODO`, `FIXME`, `XXX` or `HACK`. For each of them, it executes `git blame` to determine when the corresponding line has been committed for the first time. If the age is above a threshold, an issue is generated.
 
+If no stale TODO comments can be found, an issue with severity `INFO` is generated, indicating the amount of such comments present in the code:
+
+```
+  - ../coding-best-practices-issues.md
+    No TODO/FIXME/XXX/HACK comment older than 180 days (5 found)
+```
+
 The rule supports specific settings:
 
 ```yaml
@@ -261,6 +268,20 @@ rules:
     warning_threshold: 180  # days
     # Limit above which an error is generated (default: 365)
     error_threshold: 365  # days
-    # Limit above which a critical issue is generated (default: None = ignored)
-    critical_threshold: None  # days
+    # Limit above which a critical issue is generated (default: null = ignored)
+    critical_threshold: null  # days
+```
+
+In verbose mode, the list of checked TODO comments is logged:
+
+```
+2026-11-26 18:51:22  INFO    [MNT001] Found 5 TODO/FIXME/XXX/HACK comment(s) in 2 file(s)
+2026-11-26 18:51:22  DEBUG   [MNT001] ✅ examples/sample-config.yaml:26: TODO comment is not committed yet (new)
+2026-11-26 18:51:22  DEBUG   [MNT001] ✅ examples/sample-config.yaml:29: TODO comment is not committed yet (new)
+2026-11-26 18:51:22  DEBUG   [MNT001] ✅ examples/sample-config.yaml:47: TODO comment is not committed yet (new)
+2026-11-26 18:51:22  DEBUG   [MNT001] ✅ examples/sample-config.yaml:51: TODO comment is not committed yet (new)
+2026-11-26 18:51:22  DEBUG   [MNT001] ✅ tests/test_cli.py:29: TODO comment is 7 days old
+2026-11-26 18:51:22  INFO    [MNT001] ✅ No TODO/FIXME/XXX/HACK comment older than 180 days
+2026-11-26 18:51:22  INFO    Done: 1 issue(s) found by 1 rule(s) on 168 file(s) in 0.05s
+2026-11-26 18:51:22  INFO    Successfully saved: coding-best-practices-report.json
 ```
