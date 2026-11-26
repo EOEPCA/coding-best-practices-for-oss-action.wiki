@@ -33,6 +33,8 @@ To contribute to the enhancement or implementation of the validation rules, plea
 | RES001 | Use logging instead of print                                                                                | ruff (internal) | 2026.Q3 |
 | RES002 | Log the errors                                                                                              | ast (internal)  | 2026.Q3 |
 | RES003 | Handle exceptions gracefully                                                                                | ruff (internal) | 2026.Q3 |
+|        | **MAINTAINABILiTY**                                                                                        |         |                 |         |
+| MNT001 | Stale TODO/FIXME comments                                                                                   | get (internal)  | 2026.Q4 |
 
 
 # Details
@@ -230,3 +232,35 @@ This rule applies the following `ruff` rules internally:
 * S112: Ignoring errors in loops (try-except-continue)
 * E722: Unqualified except blocks (bare-except)
 * B012: Broken finally blocks (jump-statement-in-finally, from flake8-bugbear)
+
+
+## MNT001 - Stale TODO/FIXME comments
+
+(source: PPT 3/9)
+
+Comments such as `TODO` or `FIXME` mark work left undone. They must be resolved, or turned into tracked issues, instead of staying in the code for months.
+
+The age of a comment is the date of the commit that last changed its line.
+
+The rule depends on the availability of the `git` command. It may be disabled in the configuration (`dependencies.git.enabled: false`) and it is disabled automatically if the `git` command cannot be found.
+
+It the path to check is not part of a git repository, an issue with severity `INFO` is generated and no checks are applied.
+
+Internally, the rule uses plain code to search for comments containing `TODO`, `FIXME`, `XXX` or `HACK`. For each of them, it executes `git blame` to determine when the corresponding line has been committed for the first time. If the age is above a threshold, an issue is generated.
+
+The rule supports specific settings:
+
+```yaml
+rules:
+  # ...
+  MNT001:
+    # Stale TODO/FIXME comments
+    # enabled: true
+    # severity: MINOR
+    # Limit above which a warning is generated (default: 180)
+    warning_threshold: 180  # days
+    # Limit above which an error is generated (default: 365)
+    error_threshold: 365  # days
+    # Limit above which a critical issue is generated (default: None = ignored)
+    critical_threshold: None  # days
+```
