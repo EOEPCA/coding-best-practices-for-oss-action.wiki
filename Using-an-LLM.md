@@ -18,6 +18,43 @@ The `AI_MODEL_*` variables are only necessary if AI model integration is enabled
 
 If AI model integration is disabled, the rules that rely on the availability of an LLM are automatically disabled.
 
+## CLI utilities
+
+The command-line interface supports the following parameters for testing the availability of AI mode providers and models:
+
+|        Parameter         | Description                         |
+| ------------------------ | ----------------------------------- |
+| `--get-ai-models`        | Print the models offered by the AI model provider and exit  |
+| `--check-ai-model NAME`  | Check whether the AI model provider offers the model `NAME` and exit (exit code 0 if it does, 1 otherwise) |
+
+Example uses:
+
+```
+(venv) > python3 -m coding_best_practices_for_oss --get-ai-models
+2026-11-26 17:16:52  INFO    HTTP Request: GET https://api-sherlock.cloudferro.com/openai/v1/models "HTTP/1.1 200 OK"
+BAAI/bge-multilingual-gemma2
+CYFRAGOVPL/PLLuM-12B-instruct
+VillanovaAI/Villanova-2B-2512-Preview-Apnea-FT
+dunzhang/stella_en_1.5B_v5
+google/gemma-4-31B-it
+intfloat/e5-mistral-7b-instruct
+meta-llama/Llama-3.1-8B-Instruct
+meta-llama/Llama-3.3-70B-Instruct
+mistralai/Mistral-Small-4-119B-2603
+openai/gpt-oss-120b
+sdadas/stella-pl-retrieval-8k
+speakleash/Bielik-11B-v3.0-Instruct
+zai-org/GLM-5.3
+```
+
+```
+(venv) > python3 -m coding_best_practices_for_oss --check-ai-model mistralai/Mistral-Small-4-119B-2603
+2026-11-26 17:17:28  INFO    HTTP Request: GET https://api-sherlock.cloudferro.com/openai/v1/models "HTTP/1.1 200 OK"
+Model 'mistralai/Mistral-Small-4-119B-2603' is available
+```
+
+## Example configurations
+
 Example configuration for major AI model providers (replace the `<key>` with your personal API access key):
 
 |               Anthropic / Claude               |
@@ -52,5 +89,5 @@ Example configuration for major AI model providers (replace the `<key>` with you
 | --------------------------------------------------------------- |
 | AI_MODEL_PROVIDER=Cloudferro                                    |
 | AI_MODEL_BASE_URL=https://api-sherlock.cloudferro.com/openai/v1 |
-| AI_MODEL_API_KEY=\<key\>                                |
+| AI_MODEL_API_KEY=\<key\>                                        |
 | AI_MODEL_NAME=openai/gpt-oss-120b                               |
