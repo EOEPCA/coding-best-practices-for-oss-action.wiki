@@ -4,6 +4,8 @@ To enable this, the tool must be given the service base URL, a (usually personal
 
 The service must be compatible with the [OpenAI API](https://developers.openai.com/api/reference/overview/) specification.
 
+## Environment variables
+
 The configuration is provided using environment variables:
 
 |        Name         |                             Description                             |              Default              |
