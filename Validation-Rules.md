@@ -21,7 +21,7 @@ To contribute to the enhancement or implementation of the validation rules, plea
 | :----: | ----------------------------------------------------------------------------------------------------------- | :-------------: | :-----: |
 |        | **DOCUMENTATION RULES**                                                                                     |                 |         |
 | DOC001 | Directories should have README.md                                                                           |        /        | 2026.Q3 |
-| DOC002 | Document software dependencies and needs, installation/deployment, how to run, input data, expected outputs | LLM (external)  |   WIP   |
+| DOC002 | Document software dependencies and needs, installation/deployment, how to run, input data, expected outputs | LLM (external)  |   2026.Q4 |
 | DOC003 | Shell scripts should include a comment at the top                                                           |        /        | 2026.Q4 |
 | DOC004 | Software should have embedded help                                                                          | ast (internal)  | 2026.Q3 |
 | DOC005 | Python classes and functions must have a docstring                                                          | ruff (internal)  | 2026.Q4 |
@@ -52,11 +52,33 @@ A file with one of these extensions is searched for in the project root folder: 
 
 Software documentation should contain, even briefly, the following information:
 
-* **Dependencies and needs**, possibly also programmatically (e.g. `requirements.txt` file, `Dockerfile`, etc.)
-* **Installation/deployment instructions**, e.g. command to compile, build, create virtual environment ...
-* **How to run the software**, including examples
-* **Input data**, what is needed and how to access or create it
-* **Expected output**, and how to open/read/understand it
+* **Dependencies and needs**: the software, libraries, services, hardware or accounts required to install or run the software, possibly also programmatically (e.g. `requirements.txt` file, `Dockerfile`, etc.).
+* **Installation/deployment instructions**: the steps or commands to install, build, compile, deploy, or set up the environment (e.g. virtual environment, container).
+* **How to run the software**: the command, entry point, API or user interface used to run or call the software, with its options.
+* **Usage examples**: at least one concrete example of running or calling the software (command line, code snippet, request ...).
+* **Input data**: the input data, files, parameters or configuration the software needs, and how to obtain or create them.
+* **Expected output**: what the software produces (files, results, reports, return values, side effects) and how to read or use it.
+
+At first, the rule verifies if expected information can be found in project files such as `README*`, `LICENSE*`, `requirements.txt`, `package.json`, etc. If so, the information is considered to be provided "programmatically" and the LLM is not prompted to search for it in the documentation.
+
+To verify the presence of the remaining information, the rule collects documentation material from the project (`.md`, `.rst`, `.adoc`, etc.) and generates a prompt that is submitted to the LLM. The response is used to generate issues, if any are found.
+
+The rule supports specific settings:
+
+```yaml
+rules:
+  # ...
+  DOC002:
+    # Documentation content
+    enabled: true
+    severity: MINOR
+    # Documentation files sent to the model per query (default: 8)
+    max_files: 8
+    # Documentation files analyzed in total (READMEs and docs/ first) (default: 40)
+    max_total_files: 40
+    # Characters sent per documentation file (default: 8000)
+    max_chars: 8000
+```
 
 
 ## DOC003 - Shell scripts should include a comment at the top (after an optional shebang)
@@ -82,14 +104,14 @@ It first checks if a script looks like a CLI script (that is, has a `main()` fun
 
 If so, whether it supports a `--help` flag, detected via:
 
-*    `argparse.ArgumentParser(...)` without `add_help=False` (argparse adds `--help` automatically by default)
+* `argparse.ArgumentParser(...)` without `add_help=False` (argparse adds `--help` automatically by default)
 * click's `@click.command` / `@click.group` without `add_help_option=False` (`click` also adds --help automatically by default)
 * a manual/fallback case: the literal string "`--help`" appears anywhere in the source (e.g. hand-rolled `sys.argv` parsing)
 
 
 ## DOC005 - Python classes and functions must have a docstring
 
-(source: )
+(source: PPT 3/9)
 
 Public Python classes, methods and functions must be documented with a docstring, i.e. a triple-quoted string immediately following their declaration. Empty docstrings do not count.
 
@@ -113,7 +135,7 @@ Note: Ruff never reports private (`_name`) nor nested functions.
 
 ## DOC006 - Python docstrings must be correct and meaningful
 
-(source: )
+(source: PPT 3/9)
 
 The docstrings of Python classes, methods and functions must provide meaningful information (not a placeholder nor a paraphrase of the name) and must not contradict the code (parameters, return value, raised exceptions, behaviour).
 
@@ -132,7 +154,7 @@ Least popular languages are considered as "exotic" and should be avoided.
 
 Note: As different models may have a different "opinion" concerning the popularity of data formats and programming languages, they may generate slightly different responses.
 
-This rule supports specific settings:
+The rule supports specific settings:
 
 ```yaml
 rules:
@@ -154,7 +176,7 @@ rules:
 
 To increase maintainability, it is advised to avoid using too many different programming languages and data formats in the same project.
 
-This rule supports specific settings:
+The rule supports specific settings:
 
 ```yaml
 rules:
