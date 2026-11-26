@@ -33,8 +33,8 @@ To contribute to the enhancement or implementation of the validation rules, plea
 | RES001 | Use logging instead of print                                                                                | ruff (internal) | 2026.Q3 |
 | RES002 | Log the errors                                                                                              | ast (internal)  | 2026.Q3 |
 | RES003 | Handle exceptions gracefully                                                                                | ruff (internal) | 2026.Q3 |
-|        | **MAINTAINABILiTY**                                                                                         |         |                 |         |
-| MNT001 | Stale TODO comments                                                                                         | get (internal)  | 2026.Q4 |
+|        | **MAINTAINABILITY**                                                                                         |         |                 |         |
+| MNT001 | Stale TODO comments                                                                                         | git (internal)  | 2026.Q4 |
 
 
 # Details
